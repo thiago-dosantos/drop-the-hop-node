@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Top 15 - Drop the Hop</title>
+    <style>
+      :root {
+        --primary-color: #2c3e50;
+        --secondary-color: #2ecc71;
+        --gold-color: #ffd700;
+        --silver-color: #c0c0c0;
+        --bronze-color: #cd7f32;
+        --dark-color: #34495e;
+        --light-color: #ecf0f1;
+        --text-color: #2c3e50;
+        --row-odd: #f8f9fa;
+        --row-even: #ffffff;
+        --masculino-color: #583724;
+        --feminino-color: #556b2f;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      body {
+        background-color: var(--light-color);
+        color: var(--text-color);
+        line-height: 1.6;
+        overflow: hidden;
+        padding: 10px;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .container {
+        width: 100%;
+        height: 100%;
+        margin: 0 auto;
+        text-align: center;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .header {
+        margin-bottom: 15px;
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        flex-shrink: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo-left,
+      .logo-right {
+        height: auto;
+        width: 450px;
+        max-width: 100%;
+        object-fit: contain;
+      }
+      .logo-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 10px;
+      }
+      .logo-center {
+        flex: 1;
+        text-align: center;
+        min-width: 300px;
+        padding: 0 20px;
+      }
+      .logo-right {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        width: 450px;
+        max-width: 100%;
+      }
+      .logo-brahma,
+      .logo-semcafeina {
+        flex: 1;
+        text-align: center;
+      }
+      .logo-brahma img,
+      .logo-semcafeina img {
+        max-height: 75%;
+        max-width: 75%;
+        object-fit: contain;
+      }
+      @media (min-width: 1080px) {
+        .competitor-row {
+          display: grid;
+          grid-template-columns: 60px 1fr 100px;
+          padding: 10px 15px;
+          border-radius: 8px;
+          font-size: 1.2rem;
+          transition: all 0.5s ease;
+          position: relative;
+          z-index: 1;
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+          height: 5vh;
+          align-items: center;
+        }
+        .position,
+        .competitor-time {
+          font-size: 1.2rem;
+          font-weight: 700;
+        }
+        .position {
+          max-width: 30px;
+          align-items: center;
+          padding: 5px;
+        }
+        .competitor-name {
+          font-size: 1.5rem;
+          font-weight: 700;
+          padding-left: 0;
+        }
+        .overlay-content {
+          flex-direction: column;
+          gap: 10px;
+        }
+        .overlay-logo {
+          height: 250px;
+          width: auto;
+        }
+      }
+      @media (max-width: 992px) {
+        .logo-left,
+        .logo-right {
+          width: 250px;
+        }
+        .logo-container {
+          gap: 5px;
+        }
+      }
+      .logo-img {
+        height: 150px;
+        max-width: 100%;
+      }
+      h1 {
+        font-size: 2.2rem;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--primary-color);
+      }
+      .last-update {
+        margin-top: 10px;
+        font-size: 1.1rem;
+        opacity: 0.8;
+      }
+      .leaderboards-container {
+        flex: 1;
+        display: flex;
+        gap: 20px;
+        margin-bottom: 10px;
+        overflow: hidden;
+        height: calc(100vh - 200px);
+      }
+      .leaderboard-section {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        min-height: 100%;
+      }
+      .leaderboard-title {
+        padding: 10px;
+        color: white;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 1.3rem;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+      }
+      .masculino-title {
+        background: var(--masculino-color);
+      }
+      .feminino-title {
+        background: var(--feminino-color);
+      }
+      .leaderboard {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        overflow: hidden;
+        padding: 15px;
+      }
+      .leaderboard-header {
+        display: grid;
+        grid-template-columns: 80px 1fr 120px;
+        padding: 7px 10px;
+        background-color: var(--primary-color);
+        color: white;
+        border-radius: 8px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+      }
+      .leaderboard-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        overflow-y: auto;
+        padding-right: 5px;
+      }
+      /* Custom scrollbar */
+      .leaderboard-body::-webkit-scrollbar {
+        width: 8px;
+      }
+      .leaderboard-body::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+      }
+      .leaderboard-body::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 4px;
+      }
+      .leaderboard-body::-webkit-scrollbar-thumb:hover {
+        background: #a8a8a8;
+      }
+      .competitor-row {
+        display: grid;
+        padding: 10px 15px;
+        border-radius: 8px;
+        font-size: 1.4rem;
+        transition: all 0.5s ease;
+        position: relative;
+        z-index: 1;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        max-height: 100vh;
+        align-items: center;
+      }
+      .row-odd {
+        background-color: var(--row-odd);
+      }
+      .row-even {
+        background-color: var(--row-even);
+      }
+      .position {
+        text-align: center;
+        font-weight: bold;
+        font-size: 1.4rem;
+      }
+      .position-1 {
+        color: var(--gold-color);
+        text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+      }
+      .position-2 {
+        color: var(--silver-color);
+        text-shadow: 0 0 5px rgba(192, 192, 192, 0.3);
+      }
+      .position-3 {
+        color: var(--bronze-color);
+        text-shadow: 0 0 5px rgba(205, 127, 50, 0.3);
+      }
+      .competitor-name {
+        text-align: left;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 1.3rem;
+      }
+      .competitor-time {
+        text-align: right;
+        font-weight: bold;
+        font-family: "Courier New", monospace;
+        font-size: 1.3rem;
+      }
+      @keyframes moveUp {
+        0% {
+          transform: translateY(100%);
+          opacity: 0;
+          z-index: 10;
+        }
+        100% {
+          transform: translateY(0);
+          opacity: 1;
+          z-index: 1;
+        }
+      }
+      @keyframes moveDown {
+        0% {
+          transform: translateY(-100%);
+          opacity: 0;
+          z-index: 10;
+        }
+        100% {
+          transform: translateY(0);
+          opacity: 1;
+          z-index: 1;
+        }
+      }
+      @keyframes highlightUp {
+        0% {
+          background-color: rgba(46, 204, 113, 0.3);
+        }
+        100% {
+          background-color: inherit;
+        }
+      }
+      @keyframes highlightDown {
+        0% {
+          background-color: rgba(231, 76, 60, 0.3);
+        }
+        100% {
+          background-color: inherit;
+        }
+      }
+      .move-up {
+        animation: moveUp 0.8s ease, highlightUp 2s ease;
+      }
+      .move-down {
+        animation: moveDown 0.8s ease, highlightDown 2s ease;
+      }
+      .position-1 {
+        animation: pulse-gold 3s infinite;
+      }
+      .position-2 {
+        animation: pulse-silver 3s infinite;
+      }
+      .position-3 {
+        animation: pulse-bronze 3s infinite;
+      }
+      @keyframes pulse-gold {
+        0% {
+          text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+        }
+        50% {
+          text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+        100% {
+          text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+        }
+      }
+      @keyframes pulse-silver {
+        0% {
+          text-shadow: 0 0 5px rgba(192, 192, 192, 0.3);
+        }
+        50% {
+          text-shadow: 0 0 15px rgba(192, 192, 192, 0.6);
+        }
+        100% {
+          text-shadow: 0 0 5px rgba(192, 192, 192, 0.3);
+        }
+      }
+      @keyframes pulse-bronze {
+        0% {
+          text-shadow: 0 0 5px rgba(205, 127, 50, 0.3);
+        }
+        50% {
+          text-shadow: 0 0 15px rgba(205, 127, 50, 0.6);
+        }
+        100% {
+          text-shadow: 0 0 5px rgba(205, 127, 50, 0.3);
+        }
+      }
+      @media (max-width: 1024px) {
+        .leaderboards-container {
+          gap: 15px;
+        }
+        .leaderboard-header {
+          grid-template-columns: 70px 1fr 100px;
+          font-size: 1rem;
+        }
+        .competitor-row {
+          grid-template-columns: 70px 1fr 100px;
+          font-size: 1.1rem;
+          padding: 12px;
+        }
+        .position,
+        .competitor-name,
+        .competitor-time {
+          font-size: 1.1rem;
+        }
+      }
+      @media (max-width: 768px) {
+        .leaderboards-container {
+          flex-direction: column;
+          gap: 15px;
+          height: auto;
+        }
+        .leaderboard-section {
+          min-height: 400px;
+        }
+        h1 {
+          font-size: 1.8rem;
+        }
+        .leaderboard-title {
+          font-size: 1.1rem;
+          padding: 8px;
+        }
+        .logo-container {
+          flex-direction: column;
+          gap: 10px;
+        }
+        .logo-left,
+        .logo-right {
+          order: 1;
+        }
+        .logo-center {
+          order: 2;
+        }
+      }
+      @media (max-width: 480px) {
+        body {
+          padding: 8px;
+        }
+        .header {
+          padding: 12px;
+          margin-bottom: 12px;
+        }
+        .logo-img {
+          height: 60px;
+        }
+        h1 {
+          font-size: 1.5rem;
+        }
+        .leaderboard-header {
+          grid-template-columns: 60px 1fr 80px;
+          padding: 10px 12px;
+          font-size: 0.9rem;
+        }
+        .competitor-row {
+          grid-template-columns: 60px 1fr 80px;
+          padding: 10px 12px;
+          font-size: 1rem;
+          min-height: 50px;
+        }
+        .position,
+        .competitor-name,
+        .competitor-time {
+          font-size: 1rem;
+        }
+        .leaderboard {
+          padding: 10px;
+        }
+        .leaderboard-title {
+          font-size: 1.1rem;
+          padding: 10px;
+        }
+      }
+      @media (min-height: 900px) {
+        .competitor-row {
+          padding: 15px;
+          font-size: 1rem;
+          grid-template-columns: 60px 1fr 100px;
+          height: 70px;
+        }
+        .position,
+        .competitor-name,
+        .competitor-time {
+          font-size: 1.4rem;
+        }
+        .leaderboard-header {
+          font-size: 1.1rem;
+        }
+      }
+      @media (max-height: 700px) {
+        .header {
+          margin-bottom: 10px;
+          padding: 10px;
+        }
+        h1 {
+          font-size: 1.6rem;
+        }
+        .logo-img {
+          height: 60px;
+        }
+        .competitor-row {
+          padding: 10px;
+          font-size: 1.1rem;
+          min-height: 55px;
+        }
+        .position,
+        .competitor-name,
+        .competitor-time {
+          font-size: 1.1rem;
+        }
+      }
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          #5c2e1e 0%,
+          #8b4513 50%,
+          #a0522d 100%
+        );
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        font-size: 3rem;
+        text-align: center;
+        flex-direction: column;
+        overflow: hidden;
+        padding: 30px;
+        clip-path: inset(100% 0 0 0);
+        transition: clip-path 1.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+      }
+      .overlay.show {
+        clip-path: inset(0% 0 0 0);
+      }
+      .overlay-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        max-width: 90%;
+      }
+      .overlay-dados {
+        padding: 50px;
+      }
+      .overlay-logo {
+        height: 180px;
+        width: auto;
+        opacity: 0.9;
+      }
+      .overlay h1 {
+        font-size: 3.5rem;
+        margin: 0 10px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        color: white;
+      }
+      .overlay p {
+        font-size: 2rem;
+        margin-top: 10px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="logo-container">
+          <div class="logo-left">
+            <img
+              src="./images/logo.png"
+              alt="Drop the Hop"
+              class="logo-img"
+              onerror="this.style.display='none';"
+            />
+          </div>
+          <div class="logo-center">
+            <h1>Top 10 Melhores Tempos</h1>
+            <div class="last-update" id="lastUpdate">
+              Última atualização: <span id="updateTime">--:--:--</span>
+            </div>
+          </div>
+          <div class="logo-right">
+            <div class="logo-semcafeina">
+              <img
+                src="./images/semcafeina-logo.png"
+                alt="Sem Cafeína"
+                class="logo-img"
+                onerror="this.style.display='none';"
+              />
+            </div>
+            <div class="logo-brahma">
+              <img
+                src="./images/brahma-logo.png"
+                alt="Brahma"
+                class="logo-img"
+                onerror="this.style.display='none';"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="leaderboards-container">
+        <div class="leaderboard-section">
+          <div class="leaderboard-title masculino-title">Masculino</div>
+          <div class="leaderboard">
+            <div class="leaderboard-header">
+              <div>Posição</div>
+              <div>Nome</div>
+              <div>Tempo</div>
+            </div>
+            <div class="leaderboard-body" id="topMasculino"></div>
+          </div>
+        </div>
+        <div class="leaderboard-section">
+          <div class="leaderboard-title feminino-title">Feminino</div>
+          <div class="leaderboard">
+            <div class="leaderboard-header">
+              <div>Posição</div>
+              <div>Nome</div>
+              <div>Tempo</div>
+            </div>
+            <div class="leaderboard-body" id="topFeminino"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Variáveis globais
+      let previousPositionsMasculino = {};
+      let currentPositionsMasculino = {};
+      let previousPositionsFeminino = {};
+      let currentPositionsFeminino = {};
+      let masculinoCompetitors = [];
+      let femininoCompetitors = [];
+      // Fila de overlays
+      let overlayQueue = [];
+      let isShowingOverlay = false;
+      // Canal para comunicação entre abas
+      const timerChannel = new BroadcastChannel("timer_channel");
+      // Escuta eventos do BroadcastChannel
+      timerChannel.onmessage = (event) => {
+        if (event.data.type === "timer_start") {
+          // Busca o competidor pelo nome para obter o ID
+          const allCompetitors = [
+            ...masculinoCompetitors,
+            ...femininoCompetitors,
+          ];
+          const competitor = allCompetitors.find(
+            (c) => (c.name || c.nameWhatsapp) === event.data.name
+          );
+          if (competitor) {
+            const competitorData = {
+              id: competitor.id,
+              name: event.data.name,
+              tempo: competitor.customFields?.tempo,
+            };
+            addToOverlayQueue(competitorData);
+          } else {
+            console.log(
+              `[BROADCAST] Competidor não encontrado: ${event.data.name}`
+            );
+          }
+        }
+      };
+      // Função para adicionar à fila de overlays
+      function addToOverlayQueue(competitorData) {
+        const alreadyInQueue = overlayQueue.some(
+          (item) => item.id === competitorData.id
+        );
+        if (!alreadyInQueue) {
+          overlayQueue.push(competitorData);
+          if (!isShowingOverlay) {
+            showNextOverlay();
+          }
+        }
+      }
+      // Função para gerar frases aleatórias baseadas na posição
+      function getRandomOverlayPhrase(position) {
+        const frasesTop20 = [
+          "Será que temos um novo recorde? ⏱️",
+          "Concorrência que se cuide! 🚀",
+          "Um gole, uma lenda. 🍺",
+          "Até o copo ficou tonto com tanta velocidade.",
+          "Bate palma que o pulmão merece! 👏🍻",
+          "Esse gole foi tão rápido que o telão quase não captou.",
+          "Sumiu mais rápido que notificação de Pix!",
+          "Aplausos, porque até a espuma ficou sem ar!",
+        ];
+
+        const frasesAbaixo20 = [
+          "Coragem não faltou, só fôlego! 👏",
+          "Copo vazio, plateia cheia de histórias.",
+          "Respira fundo… porque o próximo metro já vem aí!",
+          "Aplausos, porque o pulmão ainda tá vivo! 👏",
+          "Respira, campeão, porque o próximo já tá na fila!",
+          "Competência tem, só faltou o turbo!",
+          "Quase recorde… se o recorde fosse em câmera lenta.",
+          "Esse foi só treino de respiração, né?",
+          "O metro foi maior que a coragem. 👀",
+          "Copo 1 – Participante 0.",
+        ];
+
+        // Se a posição for 1 a 20, usa frasesTop20, senão usa frasesAbaixo20
+        const frases = position <= 20 ? frasesTop20 : frasesAbaixo20;
+
+        return frases[Math.floor(Math.random() * frases.length)];
+      }
+
+      function showNextOverlay() {
+        if (overlayQueue.length === 0) {
+          isShowingOverlay = false;
+          return;
+        }
+
+        isShowingOverlay = true;
+        const competitorData = overlayQueue.shift();
+
+        // Encontra a posição atual do competidor
+        let position = 0;
+
+        // Procura no ranking masculino
+        const masculinoIndex = masculinoCompetitors.findIndex(
+          (c) => c.id === competitorData.id
+        );
+        if (masculinoIndex !== -1) {
+          position = masculinoIndex + 1;
+        } else {
+          // Procura no ranking feminino
+          const femininoIndex = femininoCompetitors.findIndex(
+            (c) => c.id === competitorData.id
+          );
+          if (femininoIndex !== -1) {
+            position = femininoIndex + 1;
+          }
+        }
+
+        // Atualiza o campo exibido-12 para true
+        updateCompetitorExibido(competitorData.id);
+
+        // Formata o tempo para exibição
+        const tempoFormatado = competitorData.tempo
+          ? formatTime(timeToSeconds(competitorData.tempo))
+          : "00:00";
+
+        // Obtém frase baseada na posição
+        const fraseAleatoria = getRandomOverlayPhrase(position);
+
+        const overlay = document.createElement("div");
+        overlay.className = "overlay";
+        overlay.innerHTML = `
+          <div class="overlay-content">
+            <img src="./images/logo.png" alt="Logo" class="overlay-logo" onerror="this.style.display='none'">
+            <div class="overlay-dados">
+              <h1>${competitorData.name}</h1>
+              <p style="font-size: 2.5rem; margin: 0; font-weight: bold;">${tempoFormatado}</p>
+              <p>${fraseAleatoria}</p>
+            </div>
+            <img src="./images/brahma-logo.png" alt="Brahma" class="overlay-logo" onerror="this.style.display='none'">
+          </div>
+        `;
+
+        document.body.appendChild(overlay);
+
+        setTimeout(() => {
+          overlay.classList.add("show");
+        }, 10);
+
+        setTimeout(() => {
+          overlay.classList.remove("show");
+          setTimeout(() => {
+            overlay.remove();
+            showNextOverlay();
+          }, 1000);
+        }, 10000);
+      }
+
+      // Busca dados da API
+      async function fetchCompetitors(searchTerm = "") {
+        try {
+          let url = "https://dbnew.xkeysti.com.br:3004/api/competitors";
+          if (searchTerm) {
+            url += `?textFilter=${encodeURIComponent(searchTerm)}`;
+          }
+          const response = await fetch(url);
+          if (!response.ok) throw new Error("Erro ao buscar dados");
+          const data = await response.json();
+          return data.items || [];
+        } catch (error) {
+          console.error("Erro:", error);
+          return [];
+        }
+      }
+      // Função para buscar competidores com exibido-12 = undefined, null, vazio ou false
+      async function fetchCompetitorsWithExibidoFalse() {
+        try {
+          const url = "https://dbnew.xkeysti.com.br:3004/api/competitors";
+          const response = await fetch(url);
+          if (!response.ok) throw new Error("Erro ao buscar dados");
+          const data = await response.json();
+          const competitors = data.items || [];
+          // Filtra competidores com exibido-12 = undefined, null, vazio ou false
+          // E com tempo válido (diferente de "00:00", "00:00:00", null ou undefined)
+          const filteredCompetitors = competitors.filter((competitor) => {
+            const tempo = competitor.customFields?.tempo;
+            const exibido12 = competitor.customFields?.["exibido-12"];
+            // Verifica se exibido-12 é falso/undefined/null
+            const exibidoFalse =
+              !exibido12 ||
+              exibido12 === false ||
+              exibido12 === null ||
+              exibido12 === undefined;
+            // Verifica se tempo é válido (diferente de "00:00", "00:00:00", null ou undefined)
+            const tempoValido =
+              tempo &&
+              tempo !== "00:00" &&
+              tempo !== "00:00:00" &&
+              !(Array.isArray(tempo) && tempo[0] === "00:00");
+            return exibidoFalse && tempoValido;
+          });
+          return filteredCompetitors;
+        } catch (error) {
+          console.error(
+            "Erro ao buscar competidores com exibido-12 falso:",
+            error
+          );
+          return [];
+        }
+      }
+
+      // Converte tempo no formato HH:MM:SS para segundos
+      function timeToSeconds(timeStr) {
+          if (!timeStr) return Infinity;
+          if (Array.isArray(timeStr)) timeStr = timeStr[0];
+          if (timeStr === "00:00" || timeStr === "00:00:00") return 0;
+          // Se o tempo estiver no formato "SS:MM" (errado), inverte para "MM:SS"
+          const parts = timeStr.split(':');
+          if (parts.length === 2) {
+              const seconds = parseInt(parts[0]) || 0;
+              const minutes = parseInt(parts[1]) || 0;
+              return minutes * 60 + seconds;
+          } else if (parts.length === 3) {
+              const hours = parseInt(parts[0]) || 0;
+              const minutes = parseInt(parts[1]) || 0;
+              const seconds = parseInt(parts[2]) || 0;
+              return hours * 3600 + minutes * 60 + seconds;
+          }
+        return 0;
+      }
+
+      // Formata segundos para MM:SS (sem horas)
+      function formatTime(seconds) {
+          const minutes = Math.floor(seconds / 60);
+          const secs = seconds % 60;
+          return `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+      }
+
+      // Busca dados da API por categoria
+      async function fetchCompetitorsByCategory(categoria) {
+        try {
+          let url = `https://dbnew.xkeysti.com.br:3004/api/competitors-by-category?categoria=${encodeURIComponent(
+            categoria
+          )}`;
+          const response = await fetch(url);
+          if (!response.ok) throw new Error("Erro ao buscar dados");
+          const data = await response.json();
+          return data.items || [];
+        } catch (error) {
+          console.error("Erro:", error);
+          return [];
+        }
+      }
+      // Renderiza um top específico (todos os competidores com tempo)
+      function renderTop15(
+        competitors,
+        containerId,
+        previousPositions,
+        currentPositions
+      ) {
+        const topCompetitorsContainer = document.getElementById(containerId);
+        if (competitors.length === 0) {
+          topCompetitorsContainer.innerHTML =
+            '<div class="competitor-row"><div colspan="3" style="grid-column: 1 / span 3; text-align: center; padding: 20px;">Nenhum competidor encontrado</div></div>';
+          return;
+        }
+        // Ordena por tempo (menor tempo primeiro)
+        competitors.sort(
+          (a, b) =>
+            timeToSeconds(a.customFields.tempo) -
+            timeToSeconds(b.customFields.tempo)
+        );
+        // Verifica se há competidores com exibido-12 = undefined, null, vazio ou false
+        const newCompetitors = competitors.filter(
+          (competitor) =>
+            !competitor.customFields?.["exibido-12"] ||
+            competitor.customFields["exibido-12"] === false ||
+            competitor.customFields["exibido-12"] === null ||
+            competitor.customFields["exibido-12"] === undefined
+        );
+        topCompetitorsContainer.innerHTML = "";
+        competitors.forEach((competitor, index) => {
+          currentPositions[competitor.id] = index + 1;
+        });
+        competitors.forEach((competitor, index) => {
+          const position = index + 1;
+          const row = document.createElement("div");
+          row.className = `competitor-row ${
+            index % 2 === 0 ? "row-even" : "row-odd"
+          }`;
+          row.id = `competitor-${competitor.id}`;
+          if (previousPositions[competitor.id] !== undefined) {
+            if (previousPositions[competitor.id] > position) {
+              row.classList.add("move-up");
+            } else if (previousPositions[competitor.id] < position) {
+              row.classList.add("move-down");
+            }
+          }
+          const timeInSeconds = timeToSeconds(competitor.customFields.tempo);
+          const formattedTime = formatTime(timeInSeconds);
+          row.innerHTML = `
+            <div class="position position-${position}">${position}º</div>
+            <div class="competitor-name">${
+              competitor.name || nameWhatsapp
+            }</div>
+            <div class="competitor-time">${formattedTime}</div>
+          `;
+          topCompetitorsContainer.appendChild(row);
+        });
+      }
+      // Renderiza ambos os tops
+      async function renderBothTops() {
+        // Salva as posições atuais antes de atualizar
+        previousPositionsMasculino = { ...currentPositionsMasculino };
+        previousPositionsFeminino = { ...currentPositionsFeminino };
+        // Busca competidores com exibido = undefined, null, vazio ou false
+        const competitorsWithExibidoFalse =
+          await fetchCompetitorsWithExibidoFalse();
+        // Adiciona à fila de overlay com ID, NAME e TEMPO
+        competitorsWithExibidoFalse.forEach((competitor) => {
+          const competitorData = {
+            id: competitor.id,
+            name: competitor.name || competitor.nameWhatsapp,
+            tempo: competitor.customFields?.tempo,
+          };
+          // Verifica se já está na fila para evitar duplicatas
+          const alreadyInQueue = overlayQueue.some(
+            (item) => item.id === competitorData.id
+          );
+          if (!alreadyInQueue) {
+            addToOverlayQueue(competitorData);
+          }
+        });
+        // Se não estiver mostrando overlay, inicia a fila
+        if (overlayQueue.length > 0 && !isShowingOverlay) {
+          showNextOverlay();
+        }
+        // Atualiza as variáveis globais
+        masculinoCompetitors = await fetchCompetitorsByCategory("masculina");
+        femininoCompetitors = await fetchCompetitorsByCategory("feminina");
+        renderTop15(
+          masculinoCompetitors,
+          "topMasculino",
+          previousPositionsMasculino,
+          currentPositionsMasculino
+        );
+        renderTop15(
+          femininoCompetitors,
+          "topFeminino",
+          previousPositionsFeminino,
+          currentPositionsFeminino
+        );
+        document.getElementById("updateTime").textContent =
+          new Date().toLocaleTimeString();
+      }
+      // Função para atualizar APENAS o campo exibido-12 do competidor
+      async function updateCompetitorExibido(competitorId) {
+        try {
+          const response = await fetch(
+            `https://dbnew.xkeysti.com.br:3004/api/competitors/${competitorId}/exibido`,
+            {
+              method: "PUT",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                exibido: "true",
+              }),
+            }
+          );
+          if (!response.ok) {
+            const errorData = await response.json();
+            console.error("[ERRO] Erro na resposta:", errorData);
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+        } catch (error) {
+          console.error("[ERRO] Erro ao atualizar exibido-12:", error);
+        }
+      }
+      // Inicialização
+      document.addEventListener("DOMContentLoaded", () => {
+        renderBothTops();
+        setInterval(renderBothTops, 10000); // Atualiza a cada 10 segundos
+        setInterval(() => {
+          document.getElementById("updateTime").textContent =
+            new Date().toLocaleTimeString();
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>
